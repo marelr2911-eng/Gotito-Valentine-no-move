@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para mi Gotito ❤️</title>
+  <meta name="description" content="Una carta de San Valentín para Gotito, de Marelito." />
+  <style>
+    :root{
+      --bg1:#fff1f6; --bg2:#ffe4ec; --card:#ffffffdd;
+      --text:#1f2937; --muted:#6b7280; --accent:#e11d48;
+      --shadow: rgba(225,29,72,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      min-height:100vh; display:grid; place-items:center;
+      background:
+        radial-gradient(circle at 20% 20%, var(--bg1), transparent 55%),
+        radial-gradient(circle at 80% 25%, var(--bg2), transparent 55%),
+        linear-gradient(180deg, #fff, #fff7fb);
+      color:var(--text); overflow:hidden;
+    }
+    .wrap{width:min(900px,92vw); padding:22px; position:relative; z-index:2}
+    .card{
+      background:var(--card); backdrop-filter: blur(10px);
+      border:1px solid #fff; border-radius:26px;
+      box-shadow:0 26px 70px var(--shadow); overflow:hidden;
+    }
+    .envelope{padding:26px; text-align:center}
+    .env-icon{width:120px;height:90px;margin:10px auto;position:relative;cursor:pointer; user-select:none}
+    .env-base{position:absolute;inset:0;border-radius:16px;background:#fff;border:1px solid #ffd0dc}
+    .env-flap{
+      position:absolute;left:0;right:0;top:0;height:58%;
+      background:linear-gradient(180deg,#fff,#fff1f6);
+      border-bottom:1px solid #ffd0dc;
+      clip-path: polygon(0 0,100% 0,50% 100%);
+      transform-origin: top center;
+      transition: transform .8s cubic-bezier(.2,.9,.2,1);
+    }
+    .env-heart{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+      font-size:22px;animation:pulse 1.6s infinite; pointer-events:none}
+    @keyframes pulse{0%{transform:translate(-50%,-50%) scale(1)}
+      50%{transform:translate(-50%,-50%) scale(1.18)}
+      100%{transform:translate(-50%,-50%) scale(1)}}
+    .card.open .env-flap{transform: rotateX(165deg)}
+    h1{color:var(--accent); margin:0}
+    .sub{color:var(--muted); margin:10px 0 0}
+    .letter{display:none; padding:28px}
+    .letter.show{display:block}
+    .p{font-size:18px; line-height:1.85; margin:0 0 14px}
+    .sig{font-weight:800; margin-top:16px}
+    .question{
+      margin-top:26px; padding:18px; border-radius:18px;
+      background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.08);
+      position:relative;
+    }
+    .q-btns{
+      position:relative;
+      height:78px;
+      margin-top:12px;
+    }
+    button{
+      border:0; padding:10px 18px; border-radius:14px;
+      font-weight:800; cursor:pointer; user-select:none;
+      touch-action: manipulation;
+    }
+    .yes{background:var(--accent); color:#fff; position:absolute; left:50%; transform:translateX(-120%); top:10px}
+    .no{
+      background:#f1f5f9;
+      position:absolute;
+      left:50%;
+      transform:translateX(20%);
+      top:10px;
+      transition: left .12s ease, top .12s ease;
+    }
+    .result{margin-top:12px; font-weight:800; color:var(--accent)}
+    .tiny{color:var(--muted); font-size:13px; margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="envelope" id="envelope">
+        <div class="env-icon" onclick="openLetter()" aria-label="Abrir carta" role="button">
+          <div class="env-base"></div>
+          <div class="env-flap"></div>
+          <div class="env-heart">❤️</div>
+        </div>
+        <h1>Para mi Gotito</h1>
+        <p class="sub">Toca el corazón para abrir tu carta ✨</p>
+      </div>
+
+      <div class="letter" id="letter">
+        <p class="p">
+          Desde que llegaste a mi vida, todo tiene más sentido.
+          Eres mi calma, mi alegría y mi lugar seguro.
+          Cada sonrisa tuya, cada abrazo, cada momento contigo
+          me recuerda lo afortunado que soy de tenerte a mi lado.
+        </p>
+        <p class="p">
+          Gracias por amarme como lo haces, por acompañarme incluso en los días difíciles
+          y por hacer que los días buenos sean aún mejores.
+          No hay palabras suficientes para describir lo que siento por ti,
+          pero sí una certeza: <strong>te elijo hoy, mañana y siempre</strong>.
+        </p>
+        <p class="p">Feliz San Valentín, mi amor.</p>
+        <div class="sig">Con todo mi corazón,<br>Marelito ❤️</div>
+
+        <div class="question" id="questionBox">
+          <strong>¿Quieres ser mi San Valentín? 💌</strong>
+          <div class="q-btns" id="btnArea">
+            <button class="yes" onclick="answer(true)">Sí 💖</button>
+            <button class="no" id="noBtn" onclick="answer(false)">No 🙈</button>
+          </div>
+          <div class="tiny">Tip: intenta tocar “No” 😄</div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let opened=false;
+    function openLetter(){
+      if(opened) return;
+      opened=true;
+      document.getElementById("card").classList.add("open");
+      setTimeout(()=>{
+        document.getElementById("envelope").style.display="none";
+        document.getElementById("letter").classList.add("show");
+        // place "No" nicely after layout
+        setTimeout(()=>moveNo(true), 60);
+      },700);
+    }
+
+    function answer(ok){
+      const r=document.getElementById("result");
+      if(ok){
+        r.textContent="Sabía que dirías que sí 😍💘";
+      }else{
+        r.textContent="Esa opción no cuenta… inténtalo otra vez 😘";
+        moveNo();
+      }
+    }
+
+    // --- Moving "No" button
+    const noBtn = document.getElementById("noBtn");
+    const area = document.getElementById("btnArea");
+
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+    function moveNo(initial=false){
+      const rect = area.getBoundingClientRect();
+
+      // button dimensions (fallback if not measured yet)
+      const bw = noBtn.offsetWidth || 90;
+      const bh = noBtn.offsetHeight || 40;
+
+      // keep within the area bounds with some padding
+      const pad = 6;
+      const maxX = rect.width - bw - pad;
+      const maxY = rect.height - bh - pad;
+
+      // pick a new random position different from current
+      const x = clamp(Math.random() * maxX, pad, maxX);
+      const y = clamp(Math.random() * maxY, pad, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+
+      if(initial){
+        // remove the centering transform after first placement for precise movement
+        noBtn.style.transform = "none";
+      }
+    }
+
+    // Desktop: move when hovered / approached
+    noBtn.addEventListener("mouseenter", () => moveNo());
+
+    // Mobile: move when the finger tries to tap it
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault(); // prevent click from firing
+      moveNo();
+    }, {passive:false});
+
+    // Also move if user taps near it (mobile)
+    area.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      const r = noBtn.getBoundingClientRect();
+      const dx = Math.abs(t.clientX - (r.left + r.width/2));
+      const dy = Math.abs(t.clientY - (r.top + r.height/2));
+      if(dx < 70 && dy < 50) moveNo();
+    }, {passive:true});
+  </script>
+</body>
+</html>
